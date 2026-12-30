@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atatürk'ün Müzik ve Sanat Anlayışı — Cumhuriyet Arşivi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #0b121e;
+      --paper-elev: #121d2f;
+      --paper-soft: #17253b;
+      --ink: #efe9dc;
+      --ink-soft: #a9b6c9;
+      --navy: #0f2544;
+      --navy-deep: #070e19;
+      --gold: #d4a64a;
+      --line: rgba(239, 233, 220, 0.12);
+      --shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(212, 166, 74, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(44, 88, 148, 0.18), transparent 48%),
+        var(--paper);
+      color: var(--ink);
+      line-height: 1.72;
+      overflow-x: hidden;
+      padding-bottom: 118px;
+    }
+
+    .progress-track { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 100; background: rgba(255, 255, 255, 0.06); }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), #f0d399); }
+
+    .nav-wrap { position: sticky; top: 0; z-index: 90; backdrop-filter: blur(14px); background: rgba(11, 18, 30, 0.88); border-bottom: 1px solid var(--line); }
+    nav { max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; font-weight: 700; color: #f4e8ce; text-decoration: none; }
+    .brand-mark { width: 10px; height: 10px; transform: rotate(45deg); background: var(--gold); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; font-size: 0.9rem; font-weight: 500; }
+    .nav-links a { color: var(--ink-soft); text-decoration: none; position: relative; padding: 4px 0; }
+    .nav-links a:hover, .nav-links a.active { color: #f4d794; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px; background: var(--gold); transition: width 0.22s ease; }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    .btn-mode { border: 1px solid rgba(212, 166, 74, 0.55); background: transparent; color: #f4d794; padding: 8px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .btn-mode:hover, body.presentation-mode .btn-mode { background: var(--gold); color: var(--navy-deep); }
+
+    header.hero {
+      position: relative;
+      background: radial-gradient(circle at 85% 20%, rgba(212, 166, 74, 0.16), transparent 45%), linear-gradient(155deg, var(--navy-deep) 0%, var(--navy) 65%, #163056 100%);
+      color: var(--ink); padding: 72px 24px 92px; border-bottom: 1px solid var(--line); overflow: hidden;
+    }
+    .hero-inner { position: relative; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; }
+    .eyebrow { display: inline-flex; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: #e8c782; border: 1px solid rgba(232, 199, 130, 0.35); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+    h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 600; line-height: 1.05; margin-bottom: 18px; }
+    h1 em { font-style: italic; color: #f0d399; }
+    .hero-desc { color: rgba(239, 233, 220, 0.84); font-size: 1.04rem; max-width: 590px; margin-bottom: 24px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta-primary { background: var(--gold); color: var(--navy-deep); text-decoration: none; padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 0.92rem; }
+    .cta-ghost { border: 1px solid rgba(239, 233, 220, 0.25); color: var(--ink); text-decoration: none; padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 0.92rem; }
+
+    .hero-frame { background: rgba(11, 18, 30, 0.65); border: 1px solid rgba(232, 199, 130, 0.32); border-radius: 18px; padding: 12px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4); }
+    .photo-box { position: relative; border-radius: 12px; overflow: hidden; background: linear-gradient(145deg, #162a48, #091220); aspect-ratio: 4 / 3; }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(0.28) contrast(1.06); }
+    .photo-fallback { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: flex-end; padding: 18px; background: radial-gradient(circle at 75% 25%, rgba(212, 166, 74, 0.22), transparent 50%), linear-gradient(160deg, #12243f 0%, #070e19 100%); color: #f4ead4; }
+    .photo-box.is-missing .photo-fallback { display: flex; }
+    .photo-fallback small { color: #e8c782; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.72rem; }
+    .photo-fallback strong { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; margin-top: 4px; }
+    .hero-caption { padding: 12px 6px 4px; font-size: 0.84rem; color: var(--ink-soft); display: flex; justify-content: space-between; gap: 10px; }
+
+    main { max-width: 1180px; margin: -44px auto 0; padding: 0 24px 96px; position: relative; z-index: 2; }
+    section { margin-bottom: 68px; scroll-margin-top: 84px; }
+
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .sec-kicker { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold); font-weight: 700; display: block; margin-bottom: 4px; }
+    h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.9rem, 3.2vw, 2.6rem); color: #f6eedc; line-height: 1.1; }
+    .sec-sub { max-width: 440px; font-size: 0.92rem; color: var(--ink-soft); }
+
+    .essays { display: grid; gap: 18px; }
+    .essay-card { background: var(--paper-elev); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow); }
+    .essay-card h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.85rem; color: #f4e8ce; margin-bottom: 10px; line-height: 1.15; }
+    .essay-card p { font-size: 1.02rem; color: var(--ink); line-height: 1.82; }
+
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .pillar { background: var(--paper-elev); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+    .pillar-num { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 10px; }
+    .pillar h3 { font-size: 1.12rem; color: #f4e8ce; margin-bottom: 8px; }
+    .pillar p { font-size: 0.93rem; color: var(--ink-soft); }
+
+    .editorial-photo { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 28px; align-items: center; background: var(--paper-elev); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin: 32px 0 64px; }
+    .editorial-copy h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; color: #f4e8ce; margin-bottom: 8px; }
+    .editorial-copy p { color: var(--ink-soft); font-size: 0.95rem; }
+    .editorial-copy span { display: inline-block; margin-top: 10px; font-size: 0.8rem; color: var(--gold); font-weight: 600; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .tab-btn { border: 1px solid var(--line); background: var(--paper-elev); color: var(--ink-soft); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .tab-btn.active { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); }
+    .tab-panel { display: none; background: var(--paper-elev); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); }
+    .tab-panel.active { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; }
+    .tab-panel h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.85rem; color: #f4e8ce; margin-bottom: 10px; }
+    .tab-panel p { color: var(--ink-soft); }
+    .key-list { list-style: none; display: grid; gap: 12px; }
+    .key-list li { padding: 14px 16px; background: var(--paper-soft); border-radius: 12px; border-left: 3px solid var(--gold); font-size: 0.92rem; color: var(--ink); }
+
+    .tracks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .track-card { background: var(--paper-elev); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease; }
+    .track-card:hover { transform: translateY(-2px); border-color: rgba(212, 166, 74, 0.55); }
+    .track-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .track-card.playing { border-color: var(--gold); background: linear-gradient(145deg, #16253c, #111b2c); }
+    .track-num { width: 48px; height: 48px; border-radius: 12px; background: var(--paper-soft); border: 1px solid rgba(212, 166, 74, 0.35); color: #f0d399; display: grid; place-items: center; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; font-weight: 700; }
+    .track-card.playing .track-num { background: var(--gold); color: var(--navy-deep); }
+    .track-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .track-card h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; color: #f4e8ce; line-height: 1.15; }
+    .track-meta { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); font-weight: 700; }
+    .track-card p { font-size: 0.91rem; color: var(--ink-soft); margin-top: 4px; }
+    .track-foot { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.82rem; color: #e8c782; }
+
+    .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    blockquote.q-card { background: var(--paper-soft); border: 1px solid var(--line); color: var(--ink); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; border-bottom: 3px solid var(--gold); }
+    blockquote.q-card p { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.34rem; line-height: 1.38; }
+    blockquote.q-card footer { font-size: 0.8rem; color: #e8c782; letter-spacing: 0.06em; }
+
+    .player-bar {
+      position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+      width: min(960px, calc(100% - 28px)); z-index: 120;
+      background: rgba(9, 16, 28, 0.96); backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 166, 74, 0.45); border-radius: 16px;
+      padding: 12px 18px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+    .player-info strong { display: block; font-size: 0.95rem; color: #f4e8ce; }
+    .player-info span { font-size: 0.8rem; color: var(--ink-soft); }
+    .player-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    audio { height: 34px; max-width: 340px; }
+    .p-btn { background: var(--paper-soft); color: var(--ink); border: 1px solid var(--line); padding: 8px 13px; border-radius: 10px; font-weight: 600; font-size: 0.84rem; cursor: pointer; }
+    .p-btn:hover { border-color: var(--gold); }
+
+    body.presentation-mode .nav-wrap, body.presentation-mode .cta-ghost { display: none; }
+    footer.site-footer { border-top: 1px solid var(--line); padding: 30px 24px 52px; text-align: center; color: var(--ink-soft); font-size: 0.9rem; }
+
+    @media (max-width: 960px) {
+      .hero-inner, .editorial-photo, .tab-panel.active, .pillars, .tracks-grid, .quotes, .player-bar { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      audio { max-width: 100%; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+  <div class="nav-wrap">
+    <nav>
+      <a href="#top" class="brand"><span class="brand-mark"></span>Cumhuriyet ve Sanat</a>
+      <ul class="nav-links">
+        <li><a href="#ana-metin">Ana Metin</a></li>
+        <li><a href="#ilkeler">İlkeler</a></li>
+        <li><a href="#muzik">Müzik Politikası</a></li>
+        <li><a href="#eserler">10 Eser</a></li>
+        <li><a href="#sozler">Sözler</a></li>
+      </ul>
+      <button class="btn-mode" id="presentToggle" type="button">Sunum Modu</button>
+    </nav>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">11. Sınıf Ödev Dosyası • Editoryal Sunum</div>
+        <h1>Atatürk’ün <em>Müzik</em> ve <em>Sanat</em> Anlayışı</h1>
+        <p class="hero-desc">
+          Cumhuriyetin kültür devriminde sanat; yalnızca estetik bir süs değil, ulusal bilincin
+          derinleştiği ve çağdaş medeniyetle kurulan en kalıcı köprüdür.
+        </p>
+        <div class="hero-cta">
+          <a href="#ana-metin" class="cta-primary">Ana Paragraflar</a>
+          <a href="#eserler" class="cta-ghost">10 Eser Seçkisi</a>
+        </div>
+      </div>
+
+      <figure class="hero-frame">
+        <div class="photo-box" data-photo>
+          <img src="ataturk.jpeg" alt="Mustafa Kemal Atatürk portresi" />
+          <div class="photo-fallback">
+            <small>ataturk.jpeg</small>
+            <strong>Atatürk — Kültür Vizyonu</strong>
+          </div>
+        </div>
+        <figcaption class="hero-caption">
+          <span>Arşiv Karesi 01</span>
+          <span>Portre</span>
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="ana-metin" style="margin-top: 24px;">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Temel Metinler</span>
+          <h2>Ana Paragraflar</h2>
+        </div>
+        <p class="sec-sub">Sunumun omurgasını oluşturan altı temel kültür ve sanat değerlendirmesi.</p>
+      </div>
+
+      <div class="essays">
+        <article class="essay-card">
+          <h3>Atatürk'ün Sanat ve Kültür Vizyonu</h3>
+          <p>
+            Atatürk için sanat, yalnızca estetik bir uğraş değil; ulusal kimliğin inşası ve çağdaşlaşma yolunun
+            en temel taşlarından biriydi. "Sanatsız kalan bir milletin hayat damarlarından biri kopmuş
+            demektir" sözüyle sanata verdiği yaşamsal önemi vurgulayan Atatürk, sanatçıyı resmi kalıplara
+            bağlı bir figür olarak değil, toplumun ufkunu açan ve özgürce üreten bir öncü olarak görmüştür.
+          </p>
+        </article>
+
+        <article class="essay-card">
+          <h3>Müzik Anlayışı ve Çok Seslilik Hedefi</h3>
+          <p>
+            Atatürk'ün müzik politikası, Anadolu'nun özgün halk ezgilerini ve geleneksel makam mirasını
+            koruyarak bunları evrensel, çok sesli tekniklerle sentezlemeyi hedefledi. Bu doğrultuda 1924'te
+            Riyaset-i Cumhur Musiki Heyeti kuruldu ve 1936'da Ankara Devlet Konservatuvarı'nın temelleri
+            atıldı. "Türk Beşleri" olarak anılan bestecilerin yurt dışındaki eğitimleri desteklenirken,
+            Anadolu'daki yerel ezgilerin kayıt altına alınması için kapsamlı derleme çalışmaları başlatıldı.
+          </p>
+        </article>
+
+        <article class="essay-card">
+          <h3>Güzel Sanatlar ve Kurumsal Dönüşüm</h3>
+          <p>
+            Cumhuriyet'in ilk yıllarında resim, heykel ve mimarlık kamusal alanın görünür birer parçası haline
+            getirildi. Sanayi-i Nefise Mektebi çağdaş bir yapıya kavuşturularak Güzel Sanatlar Akademisi'ne
+            dönüştürüldü ve toplumun sanatla doğrudan buluşması için Ankara Devlet Resim ve Heykel
+            Müzesi açıldı. Meydanlara dikilen anıtlar ve Avrupa'ya gönderilen genç sanatçılarla birlikte
+            taklitten uzak, ulusal köklerden beslenen çağdaş bir sanat ortamının temelleri atıldı.
+          </p>
+        </article>
+
+        <article class="essay-card">
+          <h3>Halk Kaynağı ve Evrensel Sentez</h3>
+          <p>
+            Atatürk'ün müzik anlayışının temelinde, kendi kültürel köklerinden kopmadan evrensel bir sanat dili
+            kurma düşüncesi yer alır. Ona göre Anadolu'nun yüzlerce yıllık türküleri, bozlakları ve halk ezgileri,
+            Türk milletinin gerçek duygularını ve kimliğini yansıtan en saf kaynaktır. Bu nedenle amaç,
+            geleneksel mirası yok sayıp Batı müziğini olduğu gibi taklit etmek değil; bu özgün halk birikimini
+            modern ve çok sesli müzik teknikleriyle işleyerek tüm dünyanın anlayıp beğeneceği evrensel bir düzeye
+            ulaştırmaktı.
+          </p>
+        </article>
+
+        <article class="essay-card">
+          <h3>Sanatçıya Verilen Değer ve Öncü Rol</h3>
+          <p>
+            Atatürk, sanatçıyı duyarlılığı ve yaratıcı aklıyla toplumun önünde yürüyen bir aydın olarak
+            konumlandırmıştır. "Efendiler, hepiniz mebus olabilirsiniz, vekil olabilirsiniz, hatta reisicumhur
+            olabilirsiniz fakat sanatkar olamazsınız" sözüyle sanatçının eşsiz yeteneğine ve emeğine duyduğu
+            saygıyı açıkça ortaya koymuştur. Ona göre sanatçı, toplumda "ışığı ilk hisseden" kişi olarak
+            değişimi herkesten önce sezen ve halkın ufkunu açan bir öncüdür.
+          </p>
+        </article>
+
+        <article class="essay-card">
+          <h3>Güzel Sanatlarda Başarı ve Çağdaşlaşma</h3>
+          <p>
+            Atatürk'e göre Cumhuriyet devrimlerinin kalıcı olması, yalnızca siyasi ve hukuki düzenlemelerle
+            değil; kültür ve sanat alanındaki köklü dönüşümlerle mümkündür. Güzel sanatlarda elde edilen
+            başarı, yeni toplum düzeninin benimsenmesini hızlandıran ve ulusal kimliği görünür kılan en güçlü
+            dayanaklardan biridir. Bu nedenle resim, heykel, mimari, edebiyat ve tiyatronun gelişmesini, çağdaş
+            uygarlık seviyesinin üzerine çıkmanın doğrudan bir gereği olarak görmüştür.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ilkeler">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Felsefi Çerçeve</span>
+          <h2>Sanata Bakışın Temel İlkeleri</h2>
+        </div>
+        <p class="sec-sub">Bilim, eğitim ve estetiği birbirinden ayırmayan Cumhuriyet yaklaşımı.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="pillar-num">01</div>
+          <h3>Çağdaşlaşmanın Ölçüsü</h3>
+          <p>Bir milletin ilerlemesi yalnızca hukuki ve ekonomik kurumlarla değil, sanattaki üretkenliğiyle de ölçülür.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-num">02</div>
+          <h3>Eğitimle Bütünleşen Estetik</h3>
+          <p>Sanat dar bir zümrenin ayrıcalığı olmaktan çıkarılıp okul ve halk evleri aracılığıyla topluma yayılır.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-num">03</div>
+          <h3>Kökten Kopmadan Evrensellik</h3>
+          <p>Anadolu’nun makamsal ve yöresel birikimi korunurken çok sesli ve çağdaş tekniklerle buluşturulur.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="editorial-photo">
+      <div class="photo-box" data-photo>
+        <img src="ataturk-portre.jpg" alt="Atatürk müzik ve kültür ortamında" />
+        <div class="photo-fallback">
+          <small>ataturk-portre.jpg</small>
+          <strong>Müzik ve Zarafet</strong>
+        </div>
+      </div>
+      <div class="editorial-copy">
+        <span class="sec-kicker">Ara Kesit • Musiki</span>
+        <h3>Ezgilerin Hafızaya Dönüşmesi</h3>
+        <p>
+          Atatürk için musiki, yalnızca dinlenen bir eğlence değil; toplumun duygusal olgunluğunu,
+          birlikte üretme kültürünü ve çağdaşlaşma kapasitesini gösteren canlı bir alandır.
+        </p>
+        <span>Yerel Kaynak → Kurumsal Arşiv</span>
+      </div>
+    </div>
+
+    <section id="muzik">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">İnteraktif Dosya</span>
+          <h2>Müzik Politikası ve Kurumlar</h2>
+        </div>
+        <p class="sec-sub">Sekmelere tıklayarak başlıkları inceleyebilirsin.</p>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" type="button" data-tab="derleme">Halk Ezgilerinin Derlenmesi</button>
+        <button class="tab-btn" type="button" data-tab="kurumlar">Eğitim ve Kurumlar</button>
+        <button class="tab-btn" type="button" data-tab="besteciler">Türk Beşleri ve Sentez</button>
+      </div>
+      <div class="tab-panel active" id="panel-derleme">
+        <div>
+          <h3>Anadolu’nun Sesini Kayda Almak</h3>
+          <p>Halk türkülerinin sözlü aktarımda kaybolmaması için derleme gezileri ve nota arşivleri oluşturuldu.</p>
+        </div>
+        <ul class="key-list">
+          <li><strong>Bilimsel Derleme:</strong> Yöre ağızları ve ezgi kalıpları yerinde kayıt altına alındı.</li>
+          <li><strong>Ortak Hafıza:</strong> Farklı bölgelerin türküleri ulusal kültür bütünlüğünde toplandı.</li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="panel-kurumlar">
+        <div>
+          <h3>Öğretmenden Konservatuvara</h3>
+          <p>Musiki Muallim Mektebi ve konservatuvar adımlarıyla eğitim ile icra altyapısı kuruldu.</p>
+        </div>
+        <ul class="key-list">
+          <li><strong>Öğretmen Yetiştirme:</strong> Okullara nitelikli müzik kadrosu kazandırıldı.</li>
+          <li><strong>Kurumsal Sahne:</strong> Orkestra ve sahne sanatları kalıcılaştırıldı.</li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="panel-besteciler">
+        <div>
+          <h3>Yerel Kaynak, Evrensel Dil</h3>
+          <p>Anadolu ezgileri çok sesli ve senfonik formlarla işlenerek uluslararası sahneye taşındı.</p>
+        </div>
+        <ul class="key-list">
+          <li><strong>Sentez:</strong> Makamsal zenginlik çağdaş armoni teknikleriyle buluştu.</li>
+          <li><strong>Temsil:</strong> Cumhuriyet müziği dış dünyada görünürlük kazandı.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="eserler">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Repertuvar Hafızası</span>
+          <h2>Atatürk’ün Sevdiği ve Dinlediği 10 Eser</h2>
+        </div>
+        <p class="sec-sub">Karta tıkladığında <code>muzik/</code> klasöründeki MP3 çalar; tekrar basarsan duraklatılır.</p>
+      </div>
+
+      <div class="tracks-grid" id="tracksGrid"></div>
+    </section>
+
+    <section id="sozler">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Belge ve Hafıza</span>
+          <h2>Seçme Sözler</h2>
+        </div>
+      </div>
+      <div class="quotes">
+        <blockquote class="q-card">
+          <p>“Sanatsız kalan bir milletin hayat damarlarından biri kopmuş demektir.”</p>
+          <footer>CUMHURİYET • 1923</footer>
+        </blockquote>
+        <blockquote class="q-card">
+          <p>“Bir ulusun yeni değişikliğinde ölçü, musikide değişikliği alabilmesi, kavrayabilmesidir.”</p>
+          <footer>KÜLTÜR POLİTİKASI</footer>
+        </blockquote>
+        <blockquote class="q-card">
+          <p>“Güzel sanatlarda muvaffak olmak, bütün inkılaplarda muvaffak olmanın en sahih delilidir.”</p>
+          <footer>SANAT VİZYONU</footer>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Hazırlayan: Zekeriya Mert Çınar • 11. Sınıf Web Uygulamaları Ödevi
+  </footer>
+
+  <div class="player-bar" id="playerBar">
+    <div class="player-info">
+      <strong id="playerTitle">Eser seçilmedi</strong>
+      <span id="playerMeta">10 eserden birine tıklayarak dinlemeye başla</span>
+    </div>
+    <div class="player-controls">
+      <audio id="audioPlayer" controls preload="metadata"></audio>
+      <button class="p-btn" id="playerStop" type="button">Durdur</button>
+    </div>
+  </div>
+
+  <script>
+    const TRACKS = [
+      { id: 1, title: "Sarı Zeybek", meta: "Ege • Zeybek", src: "muzik/01-sari-zeybek.mp3", desc: "Cumhuriyetin kararlılık ve zarafetle özdeşleşen en bilinen zeybek ezgilerinden." },
+      { id: 2, title: "Havada Bulut Yok (Yemen Türküsü)", meta: "Anadolu • Türkü", src: "muzik/02-havada-bulut-yok.mp3", desc: "Tarihsel bellekte derin iz bırakan, çok sesli düzenlemelere de ilham veren türkü." },
+      { id: 3, title: "Yanık Ömer", meta: "Rumeli / Anadolu • Türkü", src: "muzik/03-yanik-omer.mp3", desc: "Halk müziğinin sade ve dokunaklı anlatımını taşıyan klasik repertuvar parçası." },
+      { id: 4, title: "Kırmızı Gülün Alı Var", meta: "Ege • Türkü", src: "muzik/04-kirmizi-gulun-ali-var.mp3", desc: "Derleme geleneğinin en sevilen örneklerinden; sohbet meclislerinde sıkça anılır." },
+      { id: 5, title: "Çökertme", meta: "Bodrum / Ege • Zeybek", src: "muzik/05-cokertme.mp3", desc: "Kıyı Ege’nin ritmik karakterini yansıtan güçlü zeybek melodisi." },
+      { id: 6, title: "Alişimin Kaşları Kara", meta: "Kütahya / Ege • Türkü", src: "muzik/06-alisimin-kaslari-kara.mp3", desc: "Lirik yapısı ve akıcı melodisiyle öne çıkan Anadolu türküsü." },
+      { id: 7, title: "Vardar Ovası", meta: "Rumeli • Ezgi", src: "muzik/07-vardar-ovasi.mp3", desc: "Balkan coğrafyasının enerjisini ve ortak kültürel mirasını taşıyan eser." },
+      { id: 8, title: "Bülbülüm Altın Kafeste", meta: "Rumeli • Ezgi", src: "muzik/08-bulbulum-altin-kafeste.mp3", desc: "Çocukluk ve gençlik hatıralarıyla anılan duygusal Rumeli türküsü." },
+      { id: 9, title: "Kimseye Etmem Şikâyet", meta: "İstanbul • Sanat Müziği", src: "muzik/09-kimseye-etmem-sikayet.mp3", desc: "Kemani Sarkis Efendi’nin rast makamındaki zarif bestesi." },
+      { id: 10, title: "Fikrimin İnce Gülü", meta: "İstanbul • Sanat Müziği", src: "muzik/10-fikrimin-ince-gulu.mp3", desc: "İsmail Hakkı Bey’in Cumhuriyet döneminin seçkin dinletilerinden olan eseri." }
+    ];
+
+    const bar = document.getElementById("progressBar");
+    const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+    const sections = navLinks
+      .map(a => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    function updateScrollUI() {
+      const h = document.documentElement;
+      const maxScroll = h.scrollHeight - h.clientHeight || 1;
+      bar.style.width = `${Math.min(100, Math.max(0, (h.scrollTop / maxScroll) * 100))}%`;
+
+      const marker = window.scrollY + 140;
+      let currentId = "";
+      for (const sec of sections) {
+        if (sec.offsetTop <= marker) currentId = sec.id;
+      }
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
+      });
+    }
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = {
+      derleme: document.getElementById("panel-derleme"),
+      kurumlar: document.getElementById("panel-kurumlar"),
+      besteciler: document.getElementById("panel-besteciler")
+    };
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        Object.values(panels).forEach(p => p.classList.remove("active"));
+        const target = panels[btn.dataset.tab];
+        if (target) target.classList.add("active");
+      });
+    });
+
+    const presentToggle = document.getElementById("presentToggle");
+    presentToggle.addEventListener("click", () => {
+      document.body.classList.toggle("presentation-mode");
+      presentToggle.textContent = document.body.classList.contains("presentation-mode") ? "Normal Görünüm" : "Sunum Modu";
+    });
+
+    document.querySelectorAll("[data-photo]").forEach(box => {
+      const img = box.querySelector("img");
+      if (!img) return;
+      const markMissing = () => box.classList.add("is-missing");
+      img.addEventListener("error", markMissing);
+      if (img.complete && img.naturalWidth === 0) markMissing();
+    });
+
+    const audio = document.getElementById("audioPlayer");
+    const playerTitle = document.getElementById("playerTitle");
+    const playerMeta = document.getElementById("playerMeta");
+    let activeId = null;
+
+    function stopTrack() {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      activeId = null;
+      playerTitle.textContent = "Eser seçilmedi";
+      playerMeta.textContent = "10 eserden birine tıklayarak dinlemeye başla";
+      renderTracks();
+    }
+
+    function toggleTrack(id) {
+      const track = TRACKS.find(t => t.id === id);
+      if (!track) return;
+
+      if (activeId === id && !audio.paused) {
+        audio.pause();
+        return;
+      }
+
+      if (activeId === id && audio.paused && audio.getAttribute("src")) {
+        audio.play().catch(() => {
+          playerMeta.textContent = `Oynatılamadı: ${track.src}`;
+        });
+        return;
+      }
+
+      activeId = id;
+      audio.src = track.src;
+      playerTitle.textContent = `${String(track.id).padStart(2, "0")} — ${track.title}`;
+      playerMeta.textContent = `${track.meta} • Yükleniyor...`;
+      renderTracks();
+
+      audio.play().then(() => {
+        playerMeta.textContent = `${track.meta} • Çalıyor`;
+      }).catch(() => {
+        playerMeta.textContent = `Dosya bulunamadı veya açılamadı: ${track.src}`;
+      });
+    }
+
+    function renderTracks() {
+      const grid = document.getElementById("tracksGrid");
+      if (!grid) return;
+      grid.innerHTML = TRACKS.map(t => {
+        const isCurrent = activeId === t.id;
+        const isPlaying = isCurrent && !audio.paused;
+        return `
+          <article class="track-card ${isCurrent ? "playing" : ""}" data-track="${t.id}" tabindex="0" role="button" aria-label="${t.title} çal">
+            <div class="track-num">${isPlaying ? "❚❚" : String(t.id).padStart(2, "0")}</div>
+            <div>
+              <div class="track-top"><h3>${t.title}</h3><span class="track-meta">${t.meta}</span></div>
+              <p>${t.desc}</p>
+              <div class="track-foot">
+                <span>${isPlaying ? "Çalıyor — duraklatmak için tıkla" : isCurrent ? "Duraklatıldı — devam için tıkla" : "▶ Çalmak için tıkla"}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".track-card").forEach(card => {
+        const id = Number(card.dataset.track);
+        card.addEventListener("click", () => toggleTrack(id));
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleTrack(id);
+          }
+        });
+      });
+    }
+
+    document.getElementById("playerStop").addEventListener("click", stopTrack);
+
+    audio.addEventListener("pause", () => {
+      if (activeId !== null && audio.getAttribute("src")) {
+        const t = TRACKS.find(x => x.id === activeId);
+        if (t) playerMeta.textContent = `${t.meta} • Duraklatıldı`;
+      }
+      renderTracks();
+    });
+
+    audio.addEventListener("play", () => {
+      if (activeId !== null) {
+        const t = TRACKS.find(x => x.id === activeId);
+        if (t) playerMeta.textContent = `${t.meta} • Çalıyor`;
+      }
+      renderTracks();
+    });
+
+    audio.addEventListener("error", () => {
+      if (activeId !== null && audio.getAttribute("src")) {
+        const t = TRACKS.find(x => x.id === activeId);
+        playerMeta.textContent = `Dosya bulunamadı: ${t ? t.src : "muzik/"}`;
+      }
+    });
+
+    audio.addEventListener("ended", stopTrack);
+
+    renderTracks();
+  </script>
+</body>
+</html>
